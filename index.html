@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бозори гӯшт</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginPage" class="login">
+  <div class="login-card">
+    <div class="logo">🥩</div>
+    <h1>Бозори гӯшт</h1>
+    <p>Ба бозори онлайни мо хуш омадед!</p>
+    <input id="phone" type="tel" placeholder="+992 900000000">
+    <input id="username" placeholder="Номи шумо">
+    <button onclick="register()">Дохил шудан</button>
+    <small>Рақами телефон ва номро ворид кунед</small>
+  </div>
+</div>
+
+<div id="mainPage" style="display:none">
+  <header>
+    <div class="brand">🥩 Бозори гӯшт</div>
+    <div class="user-info" id="userInfo"></div>
+    <button class="cart-btn" onclick="showCart()">🛒 Сабад <span id="cartCount">0</span></button>
+  </header>
+
+  <nav>
+    <button onclick="showSection('market')">🏪 Бозор</button>
+    <button onclick="showSection('add')">➕ Иловаи мол</button>
+    <button onclick="showSection('shops')">🏬 Мағозаҳо</button>
+  </nav>
+
+  <main>
+    <section id="market">
+      <div class="hero">
+        <h1>Бозори онлайни гӯшт</h1>
+        <p>Гӯшти тару тоза ва ҳайвоноти зинда</p>
+      </div>
+
+      <input id="search" class="search" placeholder="🔍 Ҷустуҷӯи гӯшт ё мағоза..."
+      oninput="renderProducts()">
+
+      <h2>Категорияҳо</h2>
+      <div class="categories">
+        <button onclick="filterProducts('Ҳама')">Ҳама</button>
+        <button onclick="filterProducts('Мурғ')">🐔 Мурғ</button>
+        <button onclick="filterProducts('Гов')">🐄 Гов</button>
+        <button onclick="filterProducts('Шутур')">🐪 Шутур</button>
+        <button onclick="filterProducts('Тимсоҳ')">🐊 Тимсоҳ</button>
+        <button onclick="filterProducts('Гӯсфанд')">🐑 Гӯсфанд</button>
+        <button onclick="filterProducts('Буз')">🐐 Буз</button>
+        <button onclick="filterProducts('Ҳайвони зинда')">🐄 Ҳайвони зинда</button>
+      </div>
+
+      <h2>Маҳсулотҳои бозор</h2>
+      <div id="products" class="products"></div>
+    </section>
+
+    <section id="add" style="display:none">
+      <div class="form-card">
+        <h2>➕ Илова кардани мол</h2>
+        <label>Номи мағоза</label>
+        <input id="shopName" placeholder="Масалан: Мағозаи Ахмад">
+        
+        <label>Номи маҳсулот</label>
+        <select id="productType">
+          <option value="Мурғ">Гӯшти мурғ</option>
+          <option value="Гов">Гӯшти гов</option>
+          <option value="Шутур">Гӯшти шутур</option>
+          <option value="Тимсоҳ">Гӯшти тимсоҳ</option>
+          <option value="Гӯсфанд">Гӯшти гӯсфанд</option>
+          <option value="Буз">Гӯшти буз</option>
+          <option value="Ҳайвони зинда">Ҳайвони зинда</option>
+        </select>
+
+        <label>Намуди мол</label>
+        <select id="productStatus">
+          <option value="Гӯшт">Гӯшти тайёр барои фурӯш</option>
+          <option value="Ҳайвони зинда">Ҳайвони зинда</option>
+        </select>
+
+        <label>Нархи 1 килограмм (сомонӣ)</label>
+        <input id="price" type="number" placeholder="Масалан: 75">
+
+        <label>Миқдор (кг)</label>
+        <input id="quantity" type="number" placeholder="Масалан: 100">
+
+        <label>Рақами телефон</label>
+        <input id="sellerPhone" placeholder="+992">
+
+        <button onclick="addProduct()">Илова кардан ба бозор</button>
+      </div>
+    </section>
+
+    <section id="shops" style="display:none">
+      <h2>🏬 Мағозаҳои бозор</h2>
+      <div id="shopList" class="products"></div>
+    </section>
+
+    <section id="cart" style="display:none">
+      <h2>🛒 Сабади харид</h2>
+      <div id="cartItems"></div>
+      <h2 id="total">Ҳамагӣ: 0 сомонӣ</h2>
+      <button onclick="checkout()">Тасдиқи фармоиш</button>
+    </section>
+  </main>
+
+  <footer>© 2026 Бозори гӯшт | Хариду фурӯши онлайн</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
